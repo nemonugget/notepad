@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent}
 
   var key = "notepad:" + NAME + location.search, LINE = 51;
   // Smallest the writing may get on screen: space between lines, in pixels
-  var READABLE = 36;
+  var READABLE = 29;
   var WARN = "Not saving here. Copy your notes before you leave.";
   var pad = document.getElementById("pad"), text = document.getElementById("text"), note = document.getElementById("note");
 
@@ -65,7 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent}
     var s = Math.min(innerWidth/740, innerHeight/1620) || 1;
     pad.style.transform = "scale(" + s + ") translateX(-50%)";
     // The smaller the pad, the bigger the writing on it, with fewer lines to match
-    var n = Math.floor(1275/Math.max(60, Math.min(READABLE/s, 125)));
+    var n = Math.floor(1275/Math.max(51, Math.min(READABLE/s, 125)));
     note.style.fontSize = Math.max(21, Math.min(12/s, 34)) + "px";
     if(n === rows) return;
     var top = Math.round(text.scrollTop/LINE), d = "", w = "";
